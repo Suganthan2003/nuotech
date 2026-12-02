@@ -189,7 +189,7 @@ export const ProcessSection: React.FC = () => {
         .pcs-grid { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(7, 1fr); gap: 14px; }
 
         /* Flip card */
-        .pcs-card { perspective: 1200px; display: grid; min-height: 300px; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+        .pcs-card { perspective: 1200px; display: grid; min-height: 300px; cursor: default; outline: none; -webkit-tap-highlight-color: transparent; }
         .pcs-card:focus-visible { outline: 2px solid #34D399; outline-offset: 4px; border-radius: 20px; }
         .pcs-inner {
           position: relative; width: 100%; display: grid;

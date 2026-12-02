@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   Sprout, Cpu, Sun, ShieldCheck, CircuitBoard,
   Bot, Activity, Zap, ChevronLeft, ChevronRight,
@@ -174,6 +175,7 @@ const safeSrc = (src: string) => encodeURI(src);
 export const SolutionsSection: React.FC<SolutionsSectionProps> = ({
   openQuoteModalWithSolution
 }) => {
+  const navigate = useNavigate();
   const [activeIndex, setActiveIndex] = useState(0);
   const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0 });
   const [paused, setPaused] = useState(false);
@@ -428,10 +430,24 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({
               })}
             </ul>
 
-            <button className="sol__cta" onClick={openQuote} style={{ background: active.gradient }}>
-              Get a quote for {active.title}
-              <ArrowRight size={18} />
-            </button>
+            <div className="sol__actions">
+              <button className="sol__cta" onClick={openQuote} style={{ background: active.gradient }}>
+                Get a quote for {active.title}
+                <ArrowRight size={18} />
+              </button>
+              <button
+                type="button"
+                className="sol__cta-outline"
+                onClick={() =>
+                  navigate(
+                    `/sectors/${active.id === 'smart-living-solutions' ? 'smart-living' : active.id}`
+                  )
+                }
+              >
+                Read More
+                <ArrowRight size={17} />
+              </button>
+            </div>
           </article>
         </div>
 
@@ -614,13 +630,23 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({
           background: ${BRAND.bg}; border: 1px solid var(--line);
         }
         .sol__feats span { font-size: .92rem; font-weight: 600; color: var(--ink); }
+        .sol__actions {
+          display: flex; flex-wrap: wrap; gap: 10px;
+        }
         .sol__cta {
-          width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-          padding: 14px 20px; border: 0; border-radius: 12px; cursor: pointer;
-          color: #fff; font: 700 .95rem/1.2 inherit; font-family: inherit; text-align: center;
+          flex: 1 1 220px; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+          padding: 14px 18px; border: 0; border-radius: 12px; cursor: pointer;
+          color: #fff; font: 700 .93rem/1.2 inherit; font-family: inherit; text-align: center;
           box-shadow: 0 10px 22px ${BRAND.navy}33; transition: transform .2s ease, filter .2s ease;
         }
         .sol__cta:hover { transform: translateY(-2px); filter: brightness(1.08); }
+        .sol__cta-outline {
+          flex: 0 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+          padding: 14px 20px; border: 1.5px solid var(--c); border-radius: 12px; cursor: pointer;
+          background: #fff; color: var(--c); font: 700 .93rem/1.2 inherit; font-family: inherit; white-space: nowrap;
+          transition: background .2s ease, color .2s ease, transform .2s ease;
+        }
+        .sol__cta-outline:hover { background: var(--c); color: #fff; transform: translateY(-2px); }
 
         /* dots */
         .sol__dots { display: flex; justify-content: center; gap: 8px; margin: 34px 0 44px; }

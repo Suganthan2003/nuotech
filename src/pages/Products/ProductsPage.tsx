@@ -167,7 +167,8 @@ const CountUp: React.FC<{ to: number; decimals?: number; suffix?: string }> = ({
 /* ---------------------------------------------------------------------
    1. HERO SLIDER
    --------------------------------------------------------------------- */
-const Hero: React.FC<ProductsPageProps> = ({ openQuoteModalWithSolution }) => {
+const Hero: React.FC = () => {
+  const navigate = useNavigate();
   const [slides, setSlides] = useState(SOLUTIONS);
   const [paused, setPaused] = useState(false);
   const lock = useRef(false);
@@ -222,8 +223,8 @@ const Hero: React.FC<ProductsPageProps> = ({ openQuoteModalWithSolution }) => {
               {active.subItems.map(i => <li key={i}>{i}</li>)}
             </ul>
             <div className="sp-ctas">
-              <button type="button" className="sp-btn sp-btn-primary" onClick={() => openQuoteModalWithSolution(active.title)}>
-                <span>Get instant quote</span><Send size={17} />
+              <button type="button" className="sp-btn sp-btn-primary" onClick={() => navigate(`/sectors/${active.id}`)}>
+                <span>Read More</span><ArrowRight size={17} />
               </button>
               <button type="button" className="sp-btn sp-btn-ghost"
                 onClick={() => document.getElementById('sectors')?.scrollIntoView({ behavior: 'smooth' })}>
@@ -548,7 +549,7 @@ const Cta: React.FC<ProductsPageProps> = ({ openQuoteModalWithSolution }) => (
 export const ProductsPage: React.FC<ProductsPageProps> = ({ openQuoteModalWithSolution }) => (
   <div className="sp-page">
     <style>{CSS_EXTRA + CSS}</style>
-    <Hero openQuoteModalWithSolution={openQuoteModalWithSolution} />
+    <Hero />
     <SectorPanels />
     <Stats />
     <WhyUs />
@@ -886,8 +887,21 @@ const CSS_EXTRA = `
 .sx-acc details p { margin:0 0 20px; max-width:62ch; line-height:1.7; color:#475569; }
 
 /* cta */
-.sx-cta { padding:clamp(40px,6vw,72px) 0; background:linear-gradient(100deg,${NAVY},${BLUE} 60%,${GREEN}); color:#fff; }
-.sx-cta-in { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:24px; }
+.sx-cta {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(52px, 7vw, 88px) 0;
+  background: url('/img/a1.png') center / cover no-repeat;
+  color: #fff;
+}
+.sx-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(7, 21, 51, 0.78);
+  z-index: 1;
+}
+.sx-cta-in { position:relative; z-index:2; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:24px; }
 .sx-cta h2 { margin:0 0 8px; font-size:clamp(1.5rem,3vw,2.3rem); font-weight:800; line-height:1.15; }
 .sx-cta p { margin:0; max-width:56ch; color:#E1E9FA; line-height:1.6; }
 .sx-cta-btn { display:inline-flex; align-items:center; gap:10px; padding:15px 30px; border-radius:40px; border:none; cursor:pointer; font-weight:800; font-size:1rem; color:${NAVY}; background:#fff; transition:transform .25s; }

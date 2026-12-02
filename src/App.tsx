@@ -1,8 +1,9 @@
 import React, { useState, Suspense, lazy } from 'react';
-import { HashRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { Navbar, Footer, StickySocialBar, BackToTopButton, ScrollToTop } from '@/components/common';
-import { CalculatorModal } from '@/components/modals';
 import { IntroSplash } from '@/components/sections';
+
+const CalculatorModal = lazy(() => import('@/components/modals/CalculatorModal'));
 
 // Lazy-loaded pages for optimized Level 5 code splitting
 const HomePage = lazy(() => import('@/pages/Home'));
@@ -62,11 +63,15 @@ export const App: React.FC = () => {
         <BackToTopButton />
         <StickySocialBar />
 
-        <CalculatorModal 
-          isOpen={quoteModalOpen} 
-          onClose={() => setQuoteModalOpen(false)} 
-          preSelectedSolution={selectedSolutionForQuote}
-        />
+        {quoteModalOpen && (
+          <Suspense fallback={null}>
+            <CalculatorModal 
+              isOpen={quoteModalOpen} 
+              onClose={() => setQuoteModalOpen(false)} 
+              preSelectedSolution={selectedSolutionForQuote}
+            />
+          </Suspense>
+        )}
       </div>
     </Router>
   );

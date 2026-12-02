@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface HeroProps {
@@ -9,6 +10,7 @@ interface HeroProps {
 const slides = [
   {
     number: '01',
+    sectorId: 'smart-living',
     tag: 'Smart Living Solutions',
     titlePrefix: 'Next-Gen',
     titleHighlight: 'Smart Living',
@@ -22,6 +24,7 @@ const slides = [
   },
   {
     number: '02',
+    sectorId: 'industrial-automation',
     tag: 'Industrial Automation',
     titlePrefix: 'Advanced',
     titleHighlight: 'Industrial',
@@ -35,6 +38,7 @@ const slides = [
   },
   {
     number: '03',
+    sectorId: 'solar-solution',
     tag: 'Solar Solutions',
     titlePrefix: 'Sustainable',
     titleHighlight: 'Solar',
@@ -51,6 +55,7 @@ const slides = [
 const SLIDE_MS = 9000;
 
 export const Hero: React.FC<HeroProps> = ({ openQuoteModal, scrollToSection }) => {
+  const navigate = useNavigate();
   const [current, setCurrent] = useState(0);
   const slide = slides[current];
 
@@ -112,6 +117,9 @@ export const Hero: React.FC<HeroProps> = ({ openQuoteModal, scrollToSection }) =
               </button>
               <button className="hr-btn hr-btn-secondary" onClick={() => scrollToSection('solutions')}>
                 Explore Solutions
+              </button>
+              <button className="hr-btn hr-btn-secondary" onClick={() => navigate(`/sectors/${slide.sectorId}`)}>
+                Read More <ArrowRight size={18} />
               </button>
             </div>
           </div>

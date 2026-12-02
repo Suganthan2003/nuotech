@@ -212,7 +212,7 @@ export const AboutUsSection: React.FC = () => {
         .aus-frame { position: relative; width: 100%; padding: 0 16px 16px 0; }
         .aus-tab {
           position: absolute; top: -12px; left: -12px; width: 52px; height: 36px; z-index: 10;
-          background: #0052CC; border-radius: 12px 6px 18px 6px; box-shadow: 0 6px 14px rgba(0,82,204,.35);
+          background: #0052CC; border-radius: 12px 6px 18px 6px; box-shadow: none;
         }
         .aus-corner {
           position: absolute; right: 0; bottom: 0; width: 82%; height: 82%; z-index: 0; pointer-events: none;
@@ -230,7 +230,7 @@ export const AboutUsSection: React.FC = () => {
         .aus-face {
           position: absolute; inset: 0; border-radius: 26px; overflow: hidden; background: #E2E8F0;
           backface-visibility: hidden; -webkit-backface-visibility: hidden;
-          box-shadow: 0 18px 40px rgba(15, 23, 42, .18);
+          box-shadow: none;
         }
         .aus-face img { width: 100%; height: 100%; object-fit: cover; display: block; }
         .aus-back { transform: rotateY(180deg); }

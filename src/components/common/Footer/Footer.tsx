@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, Suspense, lazy } from 'react';
 import { Link } from 'react-router-dom';
 import { COMPANY_INFO } from '@/data/nuoData';
 import { 
@@ -6,7 +6,16 @@ import {
   Home, Factory, Sun, GraduationCap, Bot, Wrench
 } from 'lucide-react';
 
+const TermsModal = lazy(() => import('@/components/modals/TermsModal'));
+
 export const Footer: React.FC = () => {
+  const [termsOpen, setTermsOpen] = useState(false);
+  const [termsSection, setTermsSection] = useState<string | undefined>(undefined);
+
+  const openTerms = (sectionId?: string) => {
+    setTermsSection(sectionId);
+    setTermsOpen(true);
+  };
 
   return (
     <footer 
@@ -84,13 +93,15 @@ export const Footer: React.FC = () => {
           
           {/* Col 1: Logo Alone & Bio & Socials (Robot & duplicate text removed) */}
           <div className="footer-brand-col">
-            {/* Logo image alone in clean screen size */}
-            <div style={{ marginBottom: '14px' }}>
-              <img 
-                src="/img/logos-transparent.png" 
-                alt="SMARToi Logo" 
-                className="footer-logo-img"
-              />
+            {/* Logo inside crisp white badge for clear contrast on dark footer */}
+            <div style={{ marginBottom: '16px' }}>
+              <div className="footer-logo-badge">
+                <img 
+                  src="/img/logos-transparent.png" 
+                  alt="SMARToi Logo" 
+                  className="footer-logo-img"
+                />
+              </div>
             </div>
 
             {/* Proven Execution Roadmap Divider */}
@@ -358,17 +369,32 @@ export const Footer: React.FC = () => {
         >
           {/* Legal Links & Diagonal Logo Slash Bars (Comes FIRST on mobile) */}
           <div className="footer-legal-links" style={{ display: 'flex', alignItems: 'center', gap: '18px', fontWeight: 600 }}>
-            <Link to="/about" style={{ color: '#94A3B8', textDecoration: 'none' }} className="footer-bottom-link">
+            <button
+              type="button"
+              onClick={() => openTerms('sec-23')}
+              style={{ color: '#94A3B8', background: 'none', border: 'none', padding: 0, font: 'inherit', cursor: 'pointer' }}
+              className="footer-bottom-link"
+            >
               Privacy Policy
-            </Link>
+            </button>
             <span style={{ opacity: 0.3, color: '#FFFFFF' }}>|</span>
-            <Link to="/about" style={{ color: '#94A3B8', textDecoration: 'none' }} className="footer-bottom-link">
+            <button
+              type="button"
+              onClick={() => openTerms('sec-1')}
+              style={{ color: '#94A3B8', background: 'none', border: 'none', padding: 0, font: 'inherit', cursor: 'pointer' }}
+              className="footer-bottom-link"
+            >
               Terms of Service
-            </Link>
+            </button>
             <span style={{ opacity: 0.3, color: '#FFFFFF' }}>|</span>
-            <Link to="/about" style={{ color: '#94A3B8', textDecoration: 'none' }} className="footer-bottom-link">
+            <button
+              type="button"
+              onClick={() => openTerms('sec-1')}
+              style={{ color: '#94A3B8', background: 'none', border: 'none', padding: 0, font: 'inherit', cursor: 'pointer' }}
+              className="footer-bottom-link"
+            >
               Sitemap
-            </Link>
+            </button>
 
             {/* 4 Slanted Tech Lines from Logo Style (Cyan & Green) */}
             <div style={{ display: 'flex', gap: '4px', alignItems: 'center', marginLeft: '8px' }}>
@@ -390,21 +416,29 @@ export const Footer: React.FC = () => {
       </div>
 
       <style>{`
+        .footer-logo-badge {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          padding: 10px 18px;
+          background: #FFFFFF;
+          border-radius: 14px;
+          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+        }
         .footer-logo-img {
-          height: 82px;
-          max-width: 210px;
+          height: 52px;
+          max-width: 190px;
           width: auto;
           display: block;
           object-fit: contain;
-          filter: drop-shadow(0 2px 10px rgba(0, 102, 255, 0.25));
         }
         @media (max-width: 1080px) {
           .footer-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 32px !important; }
         }
         @media (max-width: 640px) {
           .footer-logo-img {
-            height: 82px !important;
-            max-width: 180px !important;
+            height: 44px !important;
+            max-width: 165px !important;
           }
           .footer-grid { grid-template-columns: 1fr !important; }
           .footer-bottom {
@@ -437,6 +471,16 @@ export const Footer: React.FC = () => {
           color: #00D2FF !important;
         }
       `}</style>
+
+      {termsOpen && (
+        <Suspense fallback={null}>
+          <TermsModal
+            isOpen={termsOpen}
+            onClose={() => setTermsOpen(false)}
+            initialSectionId={termsSection}
+          />
+        </Suspense>
+      )}
     </footer>
   );
 };

@@ -719,10 +719,10 @@ export const CareerPage: React.FC = () => {
         <div className="cr-container cr-contact-grid">
           <Reveal dir="left">
             <div className="cr-contact-info">
-              <div className="cr-badge-pill">
+              <p className="cr-badge-pill">
                 <span className="cr-badge-dot" />
                 Do not see a matching position?
-              </div>
+              </p>
               <h2 className="cr-h2">
                 Send us your <span className="cr-grad-text">CV anyway.</span>
               </h2>
@@ -997,8 +997,8 @@ const css = `
 .cr-co-grid { position: absolute; inset: 0; z-index: 0; pointer-events: none; background-image: linear-gradient(rgba(11,99,206,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(11,99,206,.06) 1px, transparent 1px); background-size: 56px 56px; -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%); mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%); animation: crGrid 10s linear infinite; }
 .cr-contact-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
 
-.cr-badge-pill { display: inline-flex; align-items: center; gap: 9px; padding: 7px 16px; margin-bottom: 18px; border-radius: 999px; font: 700 .82rem 'Barlow Condensed', sans-serif; letter-spacing: .15em; text-transform: uppercase; color: var(--blue); background: rgba(11,99,206,.08); border: 1px solid rgba(11,99,206,.22); }
-.cr-badge-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+.cr-badge-pill { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 14px; font: 700 .85rem 'Barlow Condensed', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--blue); }
+.cr-badge-dot { width: 26px; height: 2px; background: var(--green); flex: none; }
 .cr-contact-p { margin: 0 0 28px; max-width: 490px; font-size: 1.08rem; line-height: 1.7; color: #475569; }
 
 .cr-touch-wrap { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }

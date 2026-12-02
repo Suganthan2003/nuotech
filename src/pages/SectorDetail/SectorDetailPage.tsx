@@ -1508,8 +1508,8 @@ export const SectorDetailPage: React.FC<SectorDetailPageProps> = ({ openQuoteMod
         .sd-blob-c { width: 420px; height: 420px; background: rgba(31,91,196,.16); top: 10%; left: -140px; }
         @keyframes sd-float { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(24px,-26px) scale(1.08); } }
 
-        .sd-eyebrow { display: inline-flex; align-items: center; gap: 9px; font-size: .78rem; font-weight: 800; letter-spacing: .14em; color: var(--blue); background: #fff; border: 1px solid var(--line); padding: 7px 16px; border-radius: 999px; box-shadow: 0 4px 14px rgba(18,48,126,.07); }
-        .sd-eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+        .sd-eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: .8rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--blue); padding-left: 12px; border-left: 3px solid var(--green); }
+        .sd-eyebrow i { display: none; }
 
         .sd-head { text-align: center; max-width: 780px; margin: 0 auto clamp(32px, 5vw, 56px); }
         .sd-h2 { font-size: clamp(1.7rem, 3.6vw, 2.7rem); font-weight: 900; line-height: 1.18; letter-spacing: -.02em; color: var(--navy); margin: 18px 0 0; }
